@@ -1,0 +1,105 @@
+{
+  "pack_id": "EICS-CA-2024.1.0",
+  "ruleset_version": "2024.1.0",
+  "compiled_by": {
+    "name": "Alice Smith",
+    "email": "alice.smith@example.com",
+    "timestamp": "2024-11-01T10:00:00Z"
+  },
+  "reviewed_by": {
+    "name": "Bob Johnson",
+    "email": "bob.johnson@example.com",
+    "timestamp": "2024-11-01T14:30:00Z"
+  },
+  "sources": [
+    {
+      "name": "CGSB-43.151-2024",
+      "version": "2024-01-15",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "url": "https://example.com/cgsb-43.151-2024.pdf"
+    },
+    {
+      "name": "NRCan Authorized Products",
+      "version": "2024-11-01",
+      "sha256": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+      "url": "https://example.com/nrcan-authorized-products-2024-11-01.csv"
+    }
+  ],
+  "ep_cep_rules": {
+    "entries": [
+      {
+        "ep_cep_id": "EP101",
+        "un_code": "UN0042",
+        "allowed_outer_codes": ["4G", "1A2"],
+        "max_gross_mass_kg": 30,
+        "section_anchor": "page 12, section 3.2.1"
+      },
+      {
+        "ep_cep_id": "CEP01",
+        "un_code": "UN0331",
+        "allowed_outer_codes": ["4G", "1A2", "1H2"],
+        "max_gross_mass_kg": 50,
+        "section_anchor": "page 18, section 4.1.2"
+      },
+      {
+        "ep_cep_id": "CEP02",
+        "un_code": "UN0332",
+        "allowed_outer_codes": ["4G"],
+        "max_gross_mass_kg": 25,
+        "section_anchor": "page 19, section 4.1.3"
+      }
+    ]
+  },
+  "schedule1_rules": {
+    "row_locks": [
+      {
+        "row_id": "Schedule1-Row3",
+        "sub_rows": ["3.1", "3.2", "3.3"]
+      },
+      {
+        "row_id": "Schedule1-Row5",
+        "sub_rows": ["5.1", "5.2"]
+      }
+    ],
+    "special_provisions": [
+      {
+        "sp_code": "SP-76",
+        "conditions": [
+          "Only if accompanied by a licensed pyrotechnician",
+          "Maximum quantity: 50 kg NEQ",
+          "Transport document must reference pyrotechnician licence"
+        ]
+      },
+      {
+        "sp_code": "SP-86",
+        "conditions": [
+          "Requires advance notification to competent authority",
+          "Route approval required",
+          "Security plan mandatory"
+        ]
+      }
+    ]
+  },
+  "qd_rules": {
+    "clauses": [
+      {
+        "clause_id": "QD-C1",
+        "description": "Standard shaped charge (< 100g NEQ)",
+        "factor": 1.5
+      },
+      {
+        "clause_id": "QD-C2",
+        "description": "Large shaped charge (100-500g NEQ)",
+        "factor": 2.0
+      },
+      {
+        "clause_id": "QD-C3",
+        "description": "Bulk explosives (un-contained)",
+        "factor": 1.0
+      }
+    ],
+    "neeq_only_in_qd": true,
+    "licence_required": true
+  },
+  "signature": "sha256:c3ab8ff13720e8ad9047dd39466b3c8974e592c2fa383d4a3960714caef0c4f2"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "eics-canada",
+  "version": "0.1.0-alpha",
+  "description": "EICS (Explosives Information and Compliance System) - Canada Mode",
+  "private": true,
+  "scripts": {
+    "verify": "python -m pip list | grep pytest && python -m pip list | grep jsonschema",
+    "test": "pytest -q",
+    "test:verbose": "pytest -v",
+    "test:coverage": "pytest --cov=packages/validator --cov-report=term-missing",
+    "dev:api": "cd apps/api && make dev",
+    "dev:ui": "cd apps/ui && npm run dev",
+    "install:ui": "cd apps/ui && npm install",
+    "build:ui": "cd apps/ui && npm run build",
+    "lint:ui": "cd apps/ui && npm run lint"
+  },
+  "keywords": [
+    "eics",
+    "explosives",
+    "compliance",
+    "regulatory",
+    "canada",
+    "bmad-method",
+    "codex-cli"
+  ],
+  "author": "",
+  "license": "MIT"
+}

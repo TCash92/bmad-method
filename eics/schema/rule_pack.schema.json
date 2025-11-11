@@ -1,0 +1,199 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://eics.example.com/schemas/rule_pack.v1.json",
+  "title": "EICS Rule Pack Schema",
+  "description": "Schema for EICS regulatory rule packs (Canada Explosives Regulations 2013)",
+  "type": "object",
+  "required": [
+    "pack_id",
+    "ruleset_version",
+    "compiled_by",
+    "reviewed_by",
+    "sources",
+    "ep_cep_rules",
+    "schedule1_rules",
+    "qd_rules"
+  ],
+  "properties": {
+    "pack_id": {
+      "type": "string",
+      "description": "Unique identifier for this rule pack",
+      "pattern": "^EICS-CA-[0-9]{4}\\.[0-9]{1,2}\\.[0-9]{1,2}$",
+      "examples": ["EICS-CA-2024.1.0"]
+    },
+    "ruleset_version": {
+      "type": "string",
+      "description": "Semantic version of the ruleset",
+      "pattern": "^[0-9]{4}\\.[0-9]{1,2}\\.[0-9]{1,2}$",
+      "examples": ["2024.1.0"]
+    },
+    "compiled_by": {
+      "type": "object",
+      "required": ["name", "email", "timestamp"],
+      "properties": {
+        "name": {"type": "string"},
+        "email": {"type": "string", "format": "email"},
+        "timestamp": {"type": "string", "format": "date-time"}
+      }
+    },
+    "reviewed_by": {
+      "type": "object",
+      "required": ["name", "email", "timestamp"],
+      "properties": {
+        "name": {"type": "string"},
+        "email": {"type": "string", "format": "email"},
+        "timestamp": {"type": "string", "format": "date-time"}
+      }
+    },
+    "sources": {
+      "type": "array",
+      "description": "Source documents with integrity hashes",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "version", "sha256", "url"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "examples": ["CGSB-43.151-2024", "NRCan Authorized Products"]
+          },
+          "version": {
+            "type": "string",
+            "examples": ["2024-01-15", "2024.1"]
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "description": "SHA-256 hash of source document"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "URL to source document or snapshot"
+          }
+        }
+      }
+    },
+    "ep_cep_rules": {
+      "type": "object",
+      "description": "EP/CEP packaging rules (CGSB-43.151-2024)",
+      "required": ["entries"],
+      "properties": {
+        "entries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "ep_cep_id",
+              "un_code",
+              "allowed_outer_codes",
+              "max_gross_mass_kg"
+            ],
+            "properties": {
+              "ep_cep_id": {
+                "type": "string",
+                "pattern": "^(EP|CEP)\\d+$",
+                "examples": ["EP101", "CEP01"]
+              },
+              "un_code": {
+                "type": "string",
+                "pattern": "^UN\\d{4}$",
+                "examples": ["UN0042"]
+              },
+              "allowed_outer_codes": {
+                "type": "array",
+                "items": {"type": "string"},
+                "examples": [["4G", "1A2"]]
+              },
+              "max_gross_mass_kg": {
+                "type": "number",
+                "minimum": 0,
+                "examples": [30]
+              },
+              "section_anchor": {
+                "type": "string",
+                "description": "PDF page/section reference"
+              }
+            }
+          }
+        }
+      }
+    },
+    "schedule1_rules": {
+      "type": "object",
+      "description": "Schedule 1 consignment rules",
+      "required": ["row_locks", "special_provisions"],
+      "properties": {
+        "row_locks": {
+          "type": "array",
+          "description": "Row-lock discipline (sub-row selector locks after choice)",
+          "items": {
+            "type": "object",
+            "required": ["row_id", "sub_rows"],
+            "properties": {
+              "row_id": {"type": "string"},
+              "sub_rows": {
+                "type": "array",
+                "items": {"type": "string"}
+              }
+            }
+          }
+        },
+        "special_provisions": {
+          "type": "array",
+          "description": "Special provisions (SP-76, SP-86, etc.)",
+          "items": {
+            "type": "object",
+            "required": ["sp_code", "conditions"],
+            "properties": {
+              "sp_code": {
+                "type": "string",
+                "pattern": "^SP-\\d+$",
+                "examples": ["SP-76", "SP-86"]
+              },
+              "conditions": {
+                "type": "array",
+                "items": {"type": "string"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "qd_rules": {
+      "type": "object",
+      "description": "QD/NEEQ calculation rules",
+      "required": ["clauses", "neeq_only_in_qd"],
+      "properties": {
+        "clauses": {
+          "type": "array",
+          "description": "QD clauses with factors",
+          "items": {
+            "type": "object",
+            "required": ["clause_id", "description", "factor"],
+            "properties": {
+              "clause_id": {"type": "string"},
+              "description": {"type": "string"},
+              "factor": {"type": "number", "minimum": 0}
+            }
+          }
+        },
+        "neeq_only_in_qd": {
+          "type": "boolean",
+          "description": "NEEQ calculations only allowed in QD context (not Transport)",
+          "const": true
+        },
+        "licence_required": {
+          "type": "boolean",
+          "description": "Licence reference required for QD context",
+          "const": true
+        }
+      }
+    },
+    "signature": {
+      "type": "string",
+      "description": "Digital signature of compiled pack (SHA-256 of canonical JSON)",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    }
+  }
+}
